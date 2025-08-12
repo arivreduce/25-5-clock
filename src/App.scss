@@ -1,0 +1,23 @@
+$main-bg-color: rgb(1, 98, 98);
+$text-color: #f1f5f9;
+$countdown-border: rgb(2, 49, 49);
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: $main-bg-color;
+  color: $text-color;
+  .length-options-container {
+    display: flex;
+  }
+}
