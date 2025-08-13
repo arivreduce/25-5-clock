@@ -17,7 +17,59 @@ main {
   height: 100vh;
   background-color: $main-bg-color;
   color: $text-color;
-  .length-options-container {
+  h1 {
+    font-size: 3rem;
+  }
+  p,
+  span {
+    font-size: 2rem;
+  }
+  svg {
+    font-size: 1.5rem;
+  }
+  .container {
+    height: 400px;
+    width: 500px;
     display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .length-options-container,
+  .countdown-btns,
+  .time-container,
+  .countdown-container {
+    display: flex;
+  }
+  .length-options-container {
+    width: 100%;
+    margin-top: 1.5rem;
+
+    justify-content: space-around;
+  }
+  .time-container {
+    justify-content: space-between;
+    width: 100px;
+    margin-left: 2.2rem;
+    align-items: center;
+  }
+  .pause {
+    margin-left: -10px;
+  }
+  .countdown-container {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 7px solid $countdown-border;
+    height: 175px;
+    width: 275px;
+    border-radius: 40px;
+  }
+  #time-left {
+    font-size: 5rem;
+  }
+
+  .countdown-btns,
+  .countdown-container {
+    margin-top: 1rem;
   }
 }

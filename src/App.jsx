@@ -1,4 +1,6 @@
 import './App.scss';
+import Countdown from './components/Countdown';
+import CountdownButtons from './components/CountdownButtons';
 import LengthOption from './components/LengthOption';
 
 const App = () => {
@@ -8,8 +10,9 @@ const App = () => {
         <h1>25 + 5 Clock</h1>
         <div className="length-options-container">
           <LengthOption />
-          <LengthOption />
         </div>
+        <Countdown />
+        <CountdownButtons />
       </div>
     </main>
   );

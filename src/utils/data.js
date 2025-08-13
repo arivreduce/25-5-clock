@@ -1,10 +1,10 @@
 export const lengthData = [
   {
-    id: 'break-label',
     label: 'Break Length',
+    prefix: 'break',
   },
   {
-    id: 'session-label',
     label: 'Session Length',
+    prefix: 'session',
   },
 ];
