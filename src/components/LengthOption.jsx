@@ -13,6 +13,7 @@ const LengthOption = () => {
   const dispatch = useDispatch();
   const breakLength = useSelector((state) => state.countdown.break);
   const sessionLength = useSelector((state) => state.countdown.session);
+  const isPlaying = useSelector((state) => state.countdown.isPlaying);
 
   return lengthData.map((length, index) => {
     const { label, prefix } = length;
@@ -24,7 +25,8 @@ const LengthOption = () => {
             id={`${prefix}-decrement`}
             icon={faCircleDown}
             onClick={() => {
-              if (prefix === 'break') {
+              if (isPlaying) return;
+              if (prefix === 'break' && !isPlaying) {
                 dispatch(decrementBreak());
               } else {
                 dispatch(decrementSession());
@@ -38,6 +40,7 @@ const LengthOption = () => {
             id={`${prefix}-increment`}
             icon={faCircleUp}
             onClick={() => {
+              if (isPlaying) return;
               if (prefix === 'break') {
                 dispatch(incrementBreak());
               } else {

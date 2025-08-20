@@ -1,6 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
+  current: 'Session',
   break: 5,
   session: 25,
   timeLeft: 1500,
@@ -28,26 +29,37 @@ export const countdownSlice = createSlice({
         return;
       }
       state.session += 1;
-      state.timeLeft += 60;
+      state.timeLeft = state.session * 60;
     },
     decrementSession: (state) => {
       if (state.session <= 1) {
         return;
       }
       state.session -= 1;
-      state.timeLeft -= 60;
+      state.timeLeft = state.session * 60;
     },
-    startCountdown: (state) => {
+    toggleCountdown: (state) => {
       state.isPlaying = !state.isPlaying;
-      if (state.isPlaying) {
-        state.timeLeft = state.session * 60;
-        const countdown = setInterval(() => {
-          state.timeLeft -= 1;
-          if (state.timeLeft >= 0) {
-            clearInterval(countdown);
-          }
-        }, 1000);
+    },
+    tick: (state) => {
+      if (state.timeLeft > 0) {
+        state.timeLeft -= 1;
+      } else {
+        if (state.current === 'Session') {
+          state.current = 'Break';
+          state.timeLeft = state.break * 60;
+        } else {
+          state.current = 'Session';
+          state.timeLeft = state.session * 60;
+        }
       }
+    },
+    reset: (state) => {
+      state.current = 'Session';
+      state.break = 5;
+      state.session = 25;
+      state.timeLeft = 1500;
+      state.isPlaying = false;
     },
   },
 });
@@ -58,7 +70,9 @@ export const {
   decrementBreak,
   incrementSession,
   decrementSession,
-  startCountdown,
+  toggleCountdown,
+  tick,
+  reset,
 } = countdownSlice.actions;
 
 export default countdownSlice.reducer;
