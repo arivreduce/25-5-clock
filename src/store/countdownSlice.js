@@ -13,26 +13,28 @@ export const countdownSlice = createSlice({
   initialState,
   reducers: {
     incrementBreak: (state) => {
-      if (state.break >= 60) {
+      if (state.isPlaying || state.break >= 60) {
         return;
       }
       state.break += 1;
+      if (state.current === 'Break') state.timeLeft = state.break * 60;
     },
     decrementBreak: (state) => {
-      if (state.break <= 1) {
+      if (state.isPlaying || state.break <= 1) {
         return;
       }
       state.break -= 1;
     },
     incrementSession: (state) => {
-      if (state.session >= 60) {
+      if (state.isPlaying || state.session >= 60) {
         return;
       }
       state.session += 1;
       state.timeLeft = state.session * 60;
+      if (state.current === 'Session') state.timeLeft = state.session * 60;
     },
     decrementSession: (state) => {
-      if (state.session <= 1) {
+      if (state.isPlaying || state.session <= 1) {
         return;
       }
       state.session -= 1;

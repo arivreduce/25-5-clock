@@ -15,6 +15,18 @@ const LengthOption = () => {
   const sessionLength = useSelector((state) => state.countdown.session);
   const isPlaying = useSelector((state) => state.countdown.isPlaying);
 
+  const handleDec = (prefix) => {
+    if (isPlaying) return;
+    if (prefix === 'break') dispatch(decrementBreak());
+    else dispatch(decrementSession());
+  };
+
+  const handleInc = (prefix) => {
+    if (isPlaying) return;
+    if (prefix === 'break') dispatch(incrementBreak());
+    else dispatch(incrementSession());
+  };
+
   return lengthData.map((length, index) => {
     const { label, prefix } = length;
     return (
@@ -24,14 +36,7 @@ const LengthOption = () => {
           <FontAwesomeIcon
             id={`${prefix}-decrement`}
             icon={faCircleDown}
-            onClick={() => {
-              if (isPlaying) return;
-              if (prefix === 'break' && !isPlaying) {
-                dispatch(decrementBreak());
-              } else {
-                dispatch(decrementSession());
-              }
-            }}
+            onClick={() => handleDec(prefix)}
           />
           <span id={`${prefix}-length`}>
             {prefix === 'break' ? breakLength : sessionLength}
@@ -39,14 +44,7 @@ const LengthOption = () => {
           <FontAwesomeIcon
             id={`${prefix}-increment`}
             icon={faCircleUp}
-            onClick={() => {
-              if (isPlaying) return;
-              if (prefix === 'break') {
-                dispatch(incrementBreak());
-              } else {
-                dispatch(incrementSession());
-              }
-            }}
+            onClick={() => handleInc(prefix)}
           />
         </div>
       </div>

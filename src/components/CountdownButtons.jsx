@@ -2,23 +2,30 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPlay, faPause, faRefresh } from '@fortawesome/free-solid-svg-icons';
 import { useDispatch, useSelector } from 'react-redux';
 import { toggleCountdown, tick, reset } from '../store/countdownSlice';
-import { useEffect } from 'react';
+import { useRef, useEffect } from 'react';
 
 const CountdownButtons = () => {
   const dispatch = useDispatch();
   const isPlaying = useSelector((state) => state.countdown.isPlaying);
+  const intervalRef = useRef(null);
 
   useEffect(() => {
-    let interval = null;
     if (isPlaying) {
-      interval = setInterval(() => {
+      intervalRef.current = setInterval(() => {
         dispatch(tick());
       }, 1000);
     } else {
-      clearInterval(interval);
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
     }
-    return () => clearInterval(interval);
+    return () => clearInterval(intervalRef.current);
   }, [isPlaying, dispatch]);
+
+  const handleReset = () => {
+    clearInterval(intervalRef.current); // stop right away
+    intervalRef.current = null;
+    dispatch(reset());
+  };
 
   return (
     <div className="countdown-btns">
@@ -26,11 +33,7 @@ const CountdownButtons = () => {
         <FontAwesomeIcon icon={faPlay} />
         <FontAwesomeIcon icon={faPause} className="pause" />
       </div>
-      <FontAwesomeIcon
-        id="reset"
-        icon={faRefresh}
-        onClick={() => dispatch(reset())}
-      />
+      <FontAwesomeIcon id="reset" icon={faRefresh} onClick={handleReset} />
     </div>
   );
 };
